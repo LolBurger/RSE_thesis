@@ -54,8 +54,8 @@ def leggi_serie(file, variabile):
         print(f"Periodo: {serie.index.min()} -> {serie.index.max()}")
         print(f"Ore mancanti: {len(ore_mancanti)}")
         print(f"Valori non validi: {(~validi).sum()}")
-    else:
-        print(f"letto la serie in: {file.name}")
+    # else:
+        # print(f"letto la serie in: {file.name}")
     return serie
 
 def MetodoMomenti_weibull(velocita):
@@ -130,7 +130,7 @@ def crea_site_parco(id_parco, n_settori = 12, ti = None):
         raise ValueError(f"Weibull non calcolabile nei settori {direzioni} gradi. Controlla i dati.")
 
     site = UniformWeibullSite(p_wd=settori["p_wd"].to_numpy(), a=settori["A_ms"].to_numpy(), k=settori["k"].to_numpy(), ti=ti)
-    print(f"Site parco {id_parco} creato con successo")
+    # print(f"Site parco {id_parco} creato con successo")
     return site, vento, settori
 
 def disegna_rosa_site(site, vento, settori, id_parco, save = False, show = True):
